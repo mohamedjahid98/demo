@@ -1,0 +1,160 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+@import "tailwindcss";
+
+:root {
+  --maroon-dark: #3d1213;
+  --maroon: #5c1a1b;
+  --maroon-light: #722f37;
+  --blush: #e8c4c4;
+  --blush-light: #f5e6e8;
+  --cream: #faf6f2;
+  --gold: #c9a962;
+  --gold-light: #e8d5a3;
+  --gold-dark: #a8893a;
+}
+
+@theme inline {
+  --color-maroon-dark: var(--maroon-dark);
+  --color-maroon: var(--maroon);
+  --color-maroon-light: var(--maroon-light);
+  --color-blush: var(--blush);
+  --color-blush-light: var(--blush-light);
+  --color-cream: var(--cream);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.scroll-container {
+  scroll-snap-type: y proximity;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  min-height: 100dvh;
+}
+
+.snap-section-end {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+.door-panel {
+  background-color: var(--blush-light);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(232, 196, 196, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(201, 169, 98, 0.15) 0%, transparent 40%),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(92, 26, 27, 0.03) 20px,
+      rgba(92, 26, 27, 0.03) 21px
+    ),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a962' fill-opacity='0.08'%3E%3Cpath d='M30 30c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10-10-4.5-10-10zm-20 0c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10-10-4.5-10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  box-shadow: inset 0 0 80px rgba(92, 26, 27, 0.15);
+}
+
+.door-panel-left {
+  border-right: 3px solid rgba(201, 169, 98, 0.4);
+}
+
+.door-panel-right {
+  border-left: 3px solid rgba(201, 169, 98, 0.4);
+}
+
+.bg-hero-frame {
+  background-color: var(--maroon-dark);
+  background-image:
+    radial-gradient(ellipse at center, rgba(114, 47, 55, 0.5) 0%, transparent 70%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(201, 169, 98, 0.05) 40px,
+      rgba(201, 169, 98, 0.05) 41px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(201, 169, 98, 0.05) 40px,
+      rgba(201, 169, 98, 0.05) 41px
+    );
+  box-shadow: inset 0 0 0 12px rgba(201, 169, 98, 0.15),
+    inset 0 0 0 16px rgba(92, 26, 27, 0.8),
+    inset 0 0 0 20px rgba(201, 169, 98, 0.1);
+}
+
+@media (min-width: 768px) {
+  .snap-section {
+    min-height: 100vh;
+  }
+}
+
+.blessing-card {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse at center, rgba(201, 169, 98, 0.06) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(245, 230, 232, 0.35) 100%);
+  border: 1px solid rgba(201, 169, 98, 0.35);
+  box-shadow:
+    0 8px 32px rgba(92, 26, 27, 0.08),
+    inset 0 0 0 6px rgba(201, 169, 98, 0.06);
+}
+
+.blessing-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100 10 L110 40 L140 40 L116 58 L126 88 L100 70 L74 88 L84 58 L60 40 L90 40 Z' fill='none' stroke='%23c9a962' stroke-width='0.5' opacity='0.12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 280px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.blessing-section {
+  position: relative;
+}
+
+.hadith-card-inner {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse at top, rgba(201, 169, 98, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(245, 230, 232, 0.4) 100%);
+  border: 1px solid rgba(201, 169, 98, 0.35);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 4px 24px rgba(92, 26, 27, 0.08),
+    inset 0 0 0 6px rgba(201, 169, 98, 0.08),
+    inset 0 0 0 7px rgba(255, 255, 255, 0.5);
+  touch-action: pan-y;
+}
